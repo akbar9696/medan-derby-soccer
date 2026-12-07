@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medan Derby — Street Soccer Cup</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: #0b1f14; color: #e4e7ec;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px; padding: 12px;
+  }
+  #pitch {
+    width: min(1280px, 96vw); height: auto; display: block;
+    border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.55);
+    background: #2f7d3d; cursor: crosshair;
+  }
+  .bar {
+    width: min(1280px, 96vw); display: flex; justify-content: space-between;
+    align-items: baseline; font-size: 14px; color: #98a2b3;
+  }
+  .bar b { color: #e4e7ec; }
+  #mute { cursor: pointer; user-select: none; }
+  #mute:hover { color: #ffd60a; }
+  #state {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <canvas id="pitch" width="1280" height="720"></canvas>
+  <div class="bar">
+    <span><b>Medan Derby</b> — Merah Medan FC vs Biru Belawan United · 2:00 · 5 v 5 · WASD/arrows move · SPACE shoot · X pass · click shoots at cursor</span>
+    <span id="mute">🔊 sound on (M)</span>
+  </div>
+  <div id="state" aria-live="polite">MENU | MEDAN 0 - 0 BELAWAN | clock 02:00 | shots 0 passes 0</div>
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
